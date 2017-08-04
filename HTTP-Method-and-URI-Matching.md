@@ -130,5 +130,21 @@ public void createCustomer(@BeanParam CustomerInput newCust) {
 }
 </pre>
 
+- Many times, though, a null or zero value may not work as a default value for your injection. To solve this problem, you can define your own default value for optional parameters by using the **@javax.ws.rs.DefaultValue** annotation.
+<pre>
+@Path("/customers")
+public class CustomerResource {
+@GET
+@Produces("application/xml")
+public String getCustomers(@DefaultValue("0") @QueryParam("start") int start,
+@DefaultValue("10") @QueryParam("size") int size) {
+...
+}
+}
+</pre>
+
+### JAX-RS Content Handlers
+
+
 ### Notes
 - One thing to note, though, is that you may only apply one HTTP method annotation per Java method. 
