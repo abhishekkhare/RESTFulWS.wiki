@@ -16,3 +16,5 @@ Reader and writer interceptors deal with message bodies. They work in conjunctio
 These interceptors are only triggered when a MessageBodyReader or MessageBodyWriter is needed to unmarshal or marshal a Java object to and from the HTTP message body. They also are invoked in the same Java call stack. In other words, a ReaderInterceptor wraps around the invocation of MessageBodyReader.readFrom() and a WriterInterceptor wraps around the invocation of MessageBodyWWriter.writeTo().
 
 **@Priority** - In JAX-RS, filters and interceptors are assigned a numeric priority either through the @Priority annotation or via a programmatic interface defined by Configurable. The JAX-RS runtime sorts filters and interceptors based on this numeric priority.
+
+**@NameBinding** - Meta-annotation used to create name binding annotations for filters and interceptors. However this will not effect the Pre Matching filters.
